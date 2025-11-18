@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utandırıcı Şiir</title>
+<style>
+body { 
+  background:#FFC0CB; 
+  display:flex; 
+  justify-content:center; 
+  align-items:center; 
+  height:100vh; 
+  margin:0; 
+  font-family:Arial,sans-serif; 
+  overflow:hidden; 
+}
+.card { 
+  background:#fff8dc; 
+  padding:40px; 
+  border-radius:20px; 
+  text-align:center; 
+  position:relative; 
+  max-width:800px;
+}
+.heart { 
+  position:absolute; 
+  font-size:24px; 
+  animation:float 3s ease-in-out infinite; 
+}
+@keyframes float { 
+  0%,100%{ transform:translateY(0) scale(1); } 
+  50%{ transform:translateY(-20px) scale(1.2); } 
+}
+</style>
+</head>
+<body>
+<div class="card">
+<pre>
+Senin yanına gelince
+Ne konuşacağımı unutuyorum.
+Kelime dediğin şey
+Dilimde dolaşıp sende kayboluyor.
+
+Gözlerinle bir baksan,
+Benim içimde bir yerler
+Tuhaf tuhaf ısınmaya başlıyor,
+Sanki kalbim beni ele veriyor.
+
+Yanında yürürken bile
+Kendimi düzeltip duruyorum,
+Saçımı, duruşumu, nefesimi bile…
+Çünkü “yanlışlıkla yakışıklı görünürüm” diye
+Kendimden şüphe ediyorum.
+
+Ve itiraf ediyorum,
+Sen gülünce kafamın içinden şu geçiyor:
+“Tamam… bittim ben.
+Bu kız beni mahvetti.”
+
+Ama yine de uğraşmıyorum artık,
+Çünkü senin yanında rezil olmak bile
+Bana güzel geliyor.
+</pre>
+</div>
+<script>
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.textContent='💗';
+  heart.style.left=Math.random()*90+'%';
+  heart.style.top=Math.random()*90+'%';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),4000);
+}
+setInterval(createHeart,300);
+</script>
+</body>
+</html>
